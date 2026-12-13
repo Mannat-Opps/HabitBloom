@@ -1,0 +1,1029 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HabitBloom | Grow Every Day</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #fff8fc;
+    --card: #ffffff;
+    --text: #40334c;
+    --muted: #96869f;
+    --pink: #ed91bc;
+    --purple: #a78bfa;
+    --border: #f4e5f0;
+    --shadow: 0 8px 30px rgba(180,120,160,0.10);
+}
+
+body.dark {
+    --bg: #191426;
+    --card: #261e35;
+    --text: #f7eafa;
+    --muted: #b7a7c6;
+    --border: #3b2c4c;
+    --shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: .4s;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* FLOATING BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.blob {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .2;
+    animation: float 10s infinite alternate;
+}
+
+.blob.one {
+    background: #ed91bc;
+    top: -100px;
+    left: -100px;
+}
+
+.blob.two {
+    background: #a78bfa;
+    bottom: -100px;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    from { transform: translate(0,0); }
+    to { transform: translate(100px,80px); }
+}
+
+/* HEADER */
+
+header {
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--pink);
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 20px;
+    transition: .3s;
+}
+
+.icon-btn:hover {
+    transform: rotate(15deg) scale(1.1);
+}
+
+/* MAIN */
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px 7%;
+}
+
+.welcome {
+    animation: slideUp .8s ease;
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    font-size: clamp(25px,4vw,38px);
+}
+
+.welcome h1 span {
+    color: var(--pink);
+}
+
+.welcome p {
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.date {
+    color: var(--purple);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+/* CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    transition: .35s;
+    animation: slideUp .8s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-7px);
+}
+
+.stat-card .emoji {
+    font-size: 25px;
+}
+
+.stat-card h2 {
+    font-size: 29px;
+    margin: 8px 0 2px;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* PROGRESS */
+
+.progress-box {
+    background: linear-gradient(120deg,#f8d7e9,#e7ddff);
+    color: #514064;
+    border-radius: 25px;
+    padding: 28px;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+    animation: slideUp 1s ease;
+}
+
+.progress-box::after {
+    content: "🌸";
+    position: absolute;
+    right: 25px;
+    top: 5px;
+    font-size: 85px;
+    opacity: .25;
+    animation: rotate 15s linear infinite;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+.progress-box h2 {
+    font-size: 21px;
+}
+
+.progress-box p {
+    font-size: 13px;
+    margin: 5px 0 15px;
+}
+
+.progress-track {
+    height: 12px;
+    background: #ffffff80;
+    border-radius: 20px;
+    overflow: hidden;
+    width: 85%;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg,#e879b5,#9b83ef);
+    border-radius: 20px;
+    transition: width .7s ease;
+}
+
+.progress-number {
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+/* SECTION GRID */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 22px;
+}
+
+.panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 23px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+    animation: slideUp 1s ease;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.panel-heading h2 {
+    font-size: 18px;
+}
+
+.small-text {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* HABITS */
+
+.habit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.habit {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 15px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    transition: .3s;
+}
+
+.habit:hover {
+    transform: translateX(5px);
+}
+
+.habit.done {
+    background: #fce7f3;
+    border-color: #f2b5d5;
+}
+
+body.dark .habit.done {
+    background: #493047;
+}
+
+.check {
+    width: 25px;
+    height: 25px;
+    border-radius: 8px;
+    border: 2px solid #e9a6c9;
+    background: transparent;
+    color: white;
+    flex-shrink: 0;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.done .check {
+    background: #d978ad;
+    border-color: #d978ad;
+}
+
+.habit-info {
+    flex: 1;
+}
+
+.habit-info strong {
+    font-size: 13px;
+    display: block;
+}
+
+.habit-info span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.done .habit-info strong {
+    text-decoration: line-through;
+    opacity: .7;
+}
+
+.delete {
+    border: none;
+    background: transparent;
+    color: #e58bae;
+    font-size: 17px;
+}
+
+.add-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 17px;
+}
+
+.add-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 12px;
+    outline: none;
+}
+
+.add-btn {
+    background: linear-gradient(120deg,#e98fbd,#a78bfa);
+    color: white;
+    border: none;
+    padding: 10px 17px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+/* WATER */
+
+.water {
+    text-align: center;
+}
+
+.water-glass {
+    font-size: 65px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+.water h2 {
+    font-size: 28px;
+    color: #8c9ef5;
+}
+
+.water p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.water-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.round-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: #e7e5ff;
+    color: #7565c9;
+    font-size: 22px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.round-btn:hover {
+    transform: scale(1.15);
+}
+
+/* READING */
+
+.reading {
+    text-align: center;
+}
+
+.reading-icon {
+    font-size: 50px;
+    margin-bottom: 8px;
+}
+
+.reading input {
+    width: 100%;
+    padding: 12px;
+    margin: 14px 0;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+}
+
+.reading button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(120deg,#e98fbd,#a78bfa);
+    border: none;
+    color: white;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+/* WEEKLY CHART */
+
+.chart {
+    display: flex;
+    justify-content: space-around;
+    align-items: end;
+    height: 180px;
+    padding-top: 15px;
+    gap: 10px;
+}
+
+.chart-item {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+    gap: 8px;
+}
+
+.bar {
+    width: 65%;
+    max-width: 35px;
+    height: 0%;
+    min-height: 4px;
+    border-radius: 10px 10px 4px 4px;
+    background: linear-gradient(to top,#b39af9,#f3a6cd);
+    transition: height .8s ease;
+}
+
+.chart-item span {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.chart-item strong {
+    font-size: 10px;
+}
+
+/* ACHIEVEMENTS */
+
+.badges {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+}
+
+.badge-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 15px 5px;
+    border-radius: 15px;
+    text-align: center;
+    opacity: .4;
+    transition: .3s;
+}
+
+.badge-item.unlocked {
+    opacity: 1;
+    border-color: #e8a3c9;
+    animation: pop .5s ease;
+}
+
+.badge-item span {
+    font-size: 30px;
+}
+
+.badge-item p {
+    font-size: 10px;
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+@keyframes pop {
+    50% { transform: scale(1.12); }
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%,100px);
+    background: #9c78cf;
+    color: white;
+    padding: 13px 24px;
+    border-radius: 30px;
+    font-size: 13px;
+    transition: .4s;
+    z-index: 50;
+    box-shadow: 0 5px 25px #0002;
+}
+
+.toast.show {
+    transform: translate(-50%,0);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer span {
+    color: #e98fbd;
+}
+
+/* ANIMATION */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:550px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .container {
+        padding: 25px 5%;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stat-card:last-child {
+        grid-column: span 2;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .progress-box {
+        padding: 22px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+</div>
+
+<header>
+    <div class="logo">Habit<span>Bloom</span> 🌸</div>
+    <div class="header-right">
+        <button class="icon-btn" onclick="toggleTheme()" title="Change theme">🌙</button>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <div class="date" id="today"></div>
+        <h1>Grow a little every day, <span>Bloom beautifully.</span> 🌷</h1>
+        <p>Small habits today. Wonderful changes tomorrow.</p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="emoji">🔥</div>
+            <h2 id="streak">0</h2>
+            <p>Habits completed today</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="emoji">🌸</div>
+            <h2 id="habitCount">0</h2>
+            <p>Total habits</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="emoji">⭐</div>
+            <h2 id="percent">0%</h2>
+            <p>Daily completion</p>
+        </div>
+
+    </section>
+
+    <section class="progress-box">
+        <h2>Your Daily Progress ✨</h2>
+        <p>Every little step counts. Keep growing!</p>
+        <div class="progress-track">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+        <div class="progress-number" id="progressText">0% completed</div>
+    </section>
+
+    <div class="dashboard">
+
+        <div>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <h2>🌷 Today's Habits</h2>
+                    <span class="small-text">Your daily routine</span>
+                </div>
+
+                <div class="habit-list" id="habitList"></div>
+
+                <div class="add-row">
+                    <input id="habitInput" type="text"
+                    placeholder="Add a new habit...">
+                    <button class="add-btn" onclick="addHabit()">+ Add</button>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <h2>📊 Weekly Growth</h2>
+                    <span class="small-text">Last 7 days</span>
+                </div>
+
+                <div class="chart" id="chart"></div>
+            </section>
+
+        </div>
+
+        <div>
+
+            <section class="panel water">
+                <div class="panel-heading">
+                    <h2>💧 Water Tracker</h2>
+                </div>
+
+                <div class="water-glass">🥤</div>
+                <h2 id="waterCount">0 / 8</h2>
+                <p>Glasses of water today</p>
+
+                <div class="water-controls">
+                    <button class="round-btn" onclick="changeWater(-1)">−</button>
+                    <button class="round-btn" onclick="changeWater(1)">+</button>
+                </div>
+            </section>
+
+            <section class="panel reading">
+                <div class="panel-heading">
+                    <h2>📚 Reading Tracker</h2>
+                </div>
+
+                <div class="reading-icon">📖</div>
+                <h2 id="readingCount">0 min</h2>
+                <p class="small-text">Reading time today</p>
+
+                <input type="number" id="readingInput"
+                min="1" max="600" placeholder="Enter minutes read">
+
+                <button onclick="addReading()">Save Reading Time</button>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <h2>🏆 Achievements</h2>
+                </div>
+
+                <div class="badges">
+                    <div class="badge-item" id="badge1">
+                        <span>🌱</span>
+                        <p>First Step</p>
+                    </div>
+
+                    <div class="badge-item" id="badge2">
+                        <span>🌸</span>
+                        <p>Blooming</p>
+                    </div>
+
+                    <div class="badge-item" id="badge3">
+                        <span>👑</span>
+                        <p>Perfect Day</p>
+                    </div>
+
+                </div>
+                <p class="small-text" style="margin-top:15px">
+                    Complete habits to unlock achievements!
+                </p>
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    Made with <span>♥</span> and a little bit of magic.
+    <br><br>
+    HabitBloom © 2026 | Grow at your own pace 🌷
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* DATE */
+
+const today = new Date();
+
+document.getElementById("today").textContent =
+today.toLocaleDateString("en-US", {
+    weekday:"long",
+    year:"numeric",
+    month:"long",
+    day:"numeric"
+});
+
+const todayKey = new Date().toLocaleDateString("en-CA");
+
+/* STORAGE */
+
+function loadData() {
+    try {
+        return JSON.parse(localStorage.getItem("habitBloomData")) || {};
+    } catch(e) {
+        return {};
+    }
+}
+
+let data = loadData();
+
+if (!data.habits) {
+    data.habits = [
+        {name:"Wake up early ☀️",done:false},
+        {name:"Morning exercise 🧘",done:false},
+        {name:"Study for 1 hour 📚",done:false},
+        {name:"Read a book 📖",done:false},
+        {name:"Drink enough water 💧",done:false},
+        {name:"Sleep on time 🌙",done:false}
+    ];
+}
+
+if (data.date !== todayKey) {
+    data.habits.forEach(h => h.done = false);
+    data.water = 0;
+    data.reading = 0;
+    data.date = todayKey;
+}
+
+data.water = data.water || 0;
+data.reading = data.reading || 0;
+data.history = data.history || {};
+data.theme = data.theme || "light";
+
+function saveData() {
+    localStorage.setItem("habitBloomData", JSON.stringify(data));
+}
+
+/* TOAST */
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    },2500);
+}
+
+/* HABITS */
+
+function renderHabits() {
+    const list = document.getElementById("habitList");
+    list.innerHTML = "";
+
+    data.habits.forEach((habit,index) => {
+
+        const item = document.createElement("div");
+        item.className = "habit" + (habit.done ? " done" : "");
+
+        const check = document.createElement("button");
+        check.className = "check";
+        check.textContent = habit.done ? "✓" : "";
+        check.setAttribute("aria-label", "Complete " + habit.name);
+
+        check.onclick = () => toggleHabit(index);
+
+        const info = document.createElement("div");
+        info.className = "habit-info";
+
+        const title = document.createElement("strong");
+        title.textContent = habit.name;
+
+        const subtitle = document.createElement("span");
+        subtitle.textContent = habit.done ? "Completed! ✨" : "Keep going!";
+
+        info.append(title,subtitle);
+
+        const del = document.createElement("button");
+        del.className = "delete";
+        del.textContent = "×";
+        del.setAttribute("aria-label", "Delete habit");
+        del.onclick = () => deleteHabit(index);
+
+        item.append(check,info,del);
+        list.appendChild(item);
+    });
+
+    updateProgress();
+}
+
+function toggleHabit(index) {
+    data.habits[index].done = !data.habits[index].done;
+
+    if(data.habits[index].done) {
+        showToast("Beautiful! One more step towards growth 🌸");
+    }
+
+    saveData();
+    renderHabits();
+}
+
+function addHabit() {
+    const input = document.getElementById("habitInput");
+    const name = input.value.trim();
+
+    if(!name) {
+        showToast("Please enter a habit first!");
+        return;
+    }
+
+    if(data.habits.length >= 30) {
+        showToast("You have reached the 30 habit limit.");
+        return;
+    }
+
+    data.habits.push({name:name,done:false});
+    input.value = "";
+
+    saveData();
+    renderHabits();
+    showToast("New habit added! 🌱");
+}
+
+document.getElementById("habitInput").addEventListener("keydown",e => {
+    if(e.key === "Enter") addHabit();
+});
+
+function deleteHabit(index) {
+    data.habits.splice(index,1);
+    saveData();
+    renderHabits();
+    showToast("Habit removed.");
+}
+
+/* PROGRESS */
+
+function updateProgress() {
+    const total = data.habits.length;
+    const completed = data.habits.filter(h => h.done).length;
+
+    const percent = total ?
+        Math.round(completed/total*100) : 0;
+
+    document.getElementById("streak").textContent = completed;
+    document.getElementById("habitCount").textContent = total;
+    document.getElementById("percent").textContent = percent + "%";
+
+    document.getElementById("progress").style.width = percent + "%";
+    document.getElementById("progressText").textContent =
+        percent + "% completed";
+
+    if(completed > 0) {
+        unlock("badge1");
+    } else {
+        lock("badge1");
+    }
+
+    if(percent >= 50) {
+        unlock("badge2");
+    } else {
+        lock("badge2");
+    }
+
+    if(total > 0 && percent === 100) {
+        unlock("badge3");
+        if(data.lastPerfectDay !== todayKey) {
+            data.lastPerfectDay = todayKey;
+            showToast("Perfect day! You bloomed today! 👑");
+        }
+    } else {
+        lock("badge3");
+    }
+
+    saveHistory();
+    renderChart();
+    saveData();
+}
+
+function unlock(id) {
+    document.getElementById(id).classList.add("unlocked");
+}
+
+function lock(id) {
+    document.getElementById(id).classList.remove("unlocked");
+}
+
+/* WEEKLY HISTORY */
+
+function saveHistory() {
+    const total = data.habits.length;
+    const completed = data.habits.filter(h => h.done).length;
+
+    data.history[todayKey] = total ?
+        Math.round(completed/total*100) : 0;
+}
+
+function renderChart() {
+    const chart = document.getElementById("chart");
+    chart.innerHTML = "";
+
+    for(let i=6; i>=0; i--) {
+        const date = new Date();
+        date.setDate(date.getDate()-i);
+
+       
